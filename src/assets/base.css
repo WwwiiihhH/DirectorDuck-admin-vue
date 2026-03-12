@@ -1,0 +1,247 @@
+/* color palette from <https://github.com/vuejs/theme> */
+:root {
+  --vt-c-white: #ffffff;
+  --vt-c-white-soft: #f8f8f8;
+  --vt-c-white-mute: #f2f2f2;
+
+  --vt-c-black: #181818;
+  --vt-c-black-soft: #222222;
+  --vt-c-black-mute: #282828;
+
+  --vt-c-indigo: #2c3e50;
+
+  --vt-c-divider-light-1: rgba(60, 60, 60, 0.29);
+  --vt-c-divider-light-2: rgba(60, 60, 60, 0.12);
+  --vt-c-divider-dark-1: rgba(84, 84, 84, 0.65);
+  --vt-c-divider-dark-2: rgba(84, 84, 84, 0.48);
+
+  --vt-c-text-light-1: var(--vt-c-indigo);
+  --vt-c-text-light-2: rgba(60, 60, 60, 0.66);
+  --vt-c-text-dark-1: var(--vt-c-white);
+  --vt-c-text-dark-2: rgba(235, 235, 235, 0.64);
+}
+
+/* semantic color variables for this project */
+:root {
+  --color-background: var(--vt-c-white);
+  --color-background-soft: var(--vt-c-white-soft);
+  --color-background-mute: var(--vt-c-white-mute);
+
+  --color-border: var(--vt-c-divider-light-2);
+  --color-border-hover: var(--vt-c-divider-light-1);
+
+  --color-heading: var(--vt-c-text-light-1);
+  --color-text: var(--vt-c-text-light-1);
+
+  --section-gap: 160px;
+
+  /* iOS 26 Liquid Glass System Variables */
+  --ios-glass-bg: rgba(255, 255, 255, 0.65);
+  --ios-glass-border: 1px solid rgba(255, 255, 255, 0.8);
+
+  /* Clean high-saturation blur without SVG */
+  --ios-glass-filter: blur(40px) saturate(200%);
+
+  /* Advanced Shadows with Inner Glow (Specular Highlight) */
+  --ios-glass-glow: inset 0 2px 2px rgba(255, 255, 255, 0.9), inset 0 -1px 2px rgba(255, 255, 255, 0.3);
+  --ios-shadow-sm: 0 8px 16px rgba(0, 0, 0, 0.04), var(--ios-glass-glow);
+  --ios-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06), var(--ios-glass-glow);
+  --ios-shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.08), var(--ios-glass-glow);
+
+  --ios-bg-gradient: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+  --ios-primary: #007aff;
+  --ios-primary-hover: #0056b3;
+  --ios-radius-md: 16px;
+  --ios-radius-lg: 24px;
+  --ios-radius-xl: 40px;
+  --ios-radius-pill: 999px;
+  --ios-transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: var(--vt-c-black);
+    --color-background-soft: var(--vt-c-black-soft);
+    --color-background-mute: var(--vt-c-black-mute);
+
+    --color-border: var(--vt-c-divider-dark-2);
+    --color-border-hover: var(--vt-c-divider-dark-1);
+
+    --color-heading: var(--vt-c-text-dark-1);
+    --color-text: var(--vt-c-text-dark-2);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  font-weight: normal;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--color-text);
+  background: var(--ios-bg-gradient);
+  background-attachment: fixed;
+  transition:
+    color 0.5s,
+    background-color 0.5s;
+  line-height: 1.6;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    'Fira Sans',
+    'Droid Sans',
+    'Helvetica Neue',
+    sans-serif;
+  font-size: 15px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global overriding for Element Plus to make EVERYTHING pill/bubble shaped */
+.el-button {
+  border-radius: var(--ios-radius-pill) !important;
+  transition: var(--ios-transition) !important;
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  border-radius: var(--ios-radius-pill) !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.el-textarea__inner {
+  border-radius: var(--ios-radius-md) !important;
+  /* textareas can't be fully pill */
+}
+
+.el-input__wrapper:focus-within,
+.el-select__wrapper:focus-within,
+.el-textarea__inner:focus {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-color: var(--ios-primary) !important;
+}
+
+.el-tag {
+  border-radius: var(--ios-radius-pill) !important;
+  border: none !important;
+}
+
+.el-card {
+  border: none !important;
+  background: var(--ios-glass-bg) !important;
+  backdrop-filter: var(--ios-glass-filter) !important;
+  -webkit-backdrop-filter: var(--ios-glass-filter) !important;
+  box-shadow: var(--ios-shadow-md) !important;
+  border-radius: var(--ios-radius-xl) !important;
+  border: var(--ios-glass-border) !important;
+}
+
+/* Global Entrance Animations for Liquid Glass Elements */
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.box-card,
+.floating-sidebar,
+.header {
+  animation: floatIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Force ALL data tables to be completely solid (no bleed-through) globally */
+.el-table {
+  background-color: var(--vt-c-white) !important;
+  --el-table-bg-color: var(--vt-c-white) !important;
+  --el-table-tr-bg-color: var(--vt-c-white) !important;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.el-table th.el-table__cell {
+  background-color: var(--vt-c-white-soft) !important;
+  color: var(--color-heading) !important;
+}
+
+.el-table td.el-table__cell,
+.el-table th.el-table__cell.is-leaf {
+  border-bottom: 1px solid var(--color-border) !important;
+}
+
+/* Global Override for Dialogs (Popups) - iOS 26 Aesthetic */
+.el-overlay {
+  background-color: rgba(0, 0, 0, 0.2) !important;
+  backdrop-filter: blur(8px);
+}
+
+.el-dialog {
+  background: var(--ios-glass-bg) !important;
+  backdrop-filter: var(--ios-glass-filter) !important;
+  -webkit-backdrop-filter: var(--ios-glass-filter) !important;
+  border-radius: var(--ios-radius-xl) !important;
+  box-shadow: var(--ios-shadow-lg) !important;
+  border: var(--ios-glass-border) !important;
+  animation: floatIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both !important;
+}
+
+.el-dialog__header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  margin-right: 0 !important;
+  padding: 24px 24px 16px !important;
+}
+
+.el-dialog__body {
+  padding: 24px !important;
+}
+
+.el-dialog__footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 16px 24px 24px !important;
+}
+
+.el-dialog__title {
+  font-weight: 600 !important;
+  color: var(--color-heading) !important;
+}
+
+.header {
+  animation: floatIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Stagger animations if possible (basic approach) */
+.box-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.box-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.box-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.box-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
